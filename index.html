@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogo da palavra</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+    <div class="pergunta">
+    <h1>Jogo da palavra</h1>
+    <p>Tente Advinhar os jogadores do Corinthians</p>
+    <div id="resp"></div>
+    
+    <button onclick="iniciarjogo()">Iniciar Jogo</button>
+    </div>
+
+    <script>
+        var acertos = 0;
+    const jogadores = ["Yuri Alberto", "Breno Bidon", "Gabriel Paulista", "Hugo Souza", "Raniele"];
+    const dicas = ["1- Vive entre altos e baixos, mas quando encontra o caminho, decide jogos","2- Ainda escrevendo a própria história, mas já joga como se soubesse o final","3- Passou anos longe antes de voltar para onde poucos esperavam", "4- Chegou sob desconfiança, mas virou o herói das decisões ao brilhar defendendo pênaltis importantes.", "5- É o motor de entrega física que carrega o piano no meio-campo e não foge de nenhuma dividida."];
+
+
+    for(pos = 0; pos < dicas.length; pos++){
+        document.getElementById("resp").innerHTML += dicas[pos] + "<br> <br>";
+    }
+
+
+
+    function iniciarjogo() {
+   
+
+    const chances = 3; 
+
+
+    for (let posicao = 0; posicao < jogadores.length; posicao++) {
+        let tentativa = 1;
+        let acertou = false;
+
+        
+        while (tentativa <= chances && acertou == false) {
+            let resposta = prompt("Dica: " + dicas[posicao] + "\nTentativa " + tentativa + " de " + chances);
+            
+            if (resposta === null) { 
+                alert("Jogo cancelado!");
+                return;
+            }
+
+           
+            if (resposta.trim().toLowerCase() === jogadores[posicao].toLowerCase()) {
+                alert("Acertou! O jogador é " + jogadores[posicao]);
+                acertou = true;
+                acertos++
+            } else {
+                alert("Errado!");
+                tentativa++;
+            }
+        }
+
+        
+        if (!acertou) {
+            alert("As chances acabaram! O jogador era: " + jogadores[posicao]);
+        }
+    }
+
+    alert("Fim do jogo! você acertou "+ acertos + " Obrigado por jogar!");
+    acertos = 0;
+}
+</script>
+</body>
+</html>
